@@ -1,0 +1,6 @@
+{
+  "name": "옛말 사전",
+  "description": "중세국어 낱말의 뜻을 간결하게 찾고 검색 기록을 보관하는 단어장입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

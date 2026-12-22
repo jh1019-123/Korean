@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Minimal non-PII owner document anchoring a signed-in user's private search history subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the account owner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the owner document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the owner document was last updated."
+        }
+      },
+      "required": ["ownerId", "createdAt", "updatedAt"]
+    },
+    "SearchHistoryEntry": {
+      "title": "SearchHistoryEntry",
+      "description": "A saved Middle Korean dictionary lookup belonging to an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Original word or expression entered by the user."
+        },
+        "found": {
+          "type": "boolean",
+          "description": "Whether a Middle Korean dictionary entry was found."
+        },
+        "headword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Canonical Middle Korean headword."
+        },
+        "archaicForm": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Optional archaic Hangul or Hanja spelling."
+        },
+        "partOfSpeech": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Concise Korean part of speech."
+        },
+        "meanings": {
+          "type": "array",
+          "description": "Bounded list (up to 5 items) of modern Korean definitions."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Brief linguistic or semantic-shift note."
+        },
+        "example": {
+          "type": "object",
+          "description": "Nullable attested citation with text (max 300), translation (max 300), and source (max 100)."
+        },
+        "notFoundMessage": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Short message shown when found is false."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the search record was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the word was most recently searched."
+        }
+      },
+      "required": [
+        "ownerId",
+        "query",
+        "found",
+        "headword",
+        "archaicForm",
+        "partOfSpeech",
+        "meanings",
+        "note",
+        "example",
+        "notFoundMessage",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private non-PII owner anchor document per authenticated user."
+    },
+    "/users/{userId}/searchHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/SearchHistoryEntry" },
+      "description": "Saved Middle Korean search history entries owned exclusively by userId."
+    }
+  }
+}
